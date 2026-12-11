@@ -28,3 +28,7 @@ Once the version of the frame we want to release has been pushed out to producti
 It's worth noting that with this release process, our external version numbers that consumers see won't be sequential. We'll likely bump patch versions multiple times during our process before we decide to cut a public version. For example, if the current public version is `1.3.3` but during development we merge in 4 different PRs before release, then the next version that consumers see will be `1.3.7`. This shouldn't be a big deal as long as we correctly update our major/minor versions.
 
 In addition, it won't ever be possible to release a `.0` patch version of this library. Because the deploy script will always bump the patch version on merge to main, even if you change the version to `1.4.0` as part of your changes, once that is merged to main the version will then become `1.4.1`.
+
+## NPM Token Rotation
+
+The release process requires an NPM token that has read permissions to pull the ironweb-internal package from NPM. To rotate, log into npmjs.com with an account that is associated with the IronCoreLabs org, go to "Access Tokens", and generate a new granular access token. Give it a name, and set it to expire one year from today's date. It needs read-only permissions for the `@ironcorelabs/ironweb-internal` package. After generating the token, copy the token value, open the `ironweb` repo in GitHub, go to "Settings -> Secrets and Variables -> Actions", and edit NPM_PUBLISH_TOKEN. Paste the new token value into that GitHub secret and update it.
